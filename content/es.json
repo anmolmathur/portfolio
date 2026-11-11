@@ -491,8 +491,24 @@
     ]
   },
   "publications": {
-    "heading": "Publicaciones",
-    "subheading": "Mis publicaciones profesionales (en inglés)",
+    "heading": "Publicaciones y medios",
+    "subheading": "Lo que he escrito y las conversaciones en las que he participado",
+    "media": [
+      {
+        "kind": "Pódcast",
+        "title": "Everyone Wants a Career in AI. But What About the Rest of Tech?",
+        "show": "The Next Move Podcast · Digivarsity (en inglés)",
+        "date": "Noviembre de 2026",
+        "uploadDate": "2026-11-10",
+        "summary": "Una conversación sobre cómo elegir una carrera tecnológica cuando todos persiguen la IA, y sobre el resto de la tecnología que aún hay que construir.",
+        "youtubeId": "ulzFG5JLSJE",
+        "url": "https://www.youtube.com/watch?v=ulzFG5JLSJE",
+        "thumbnail": "/img/video-digivarsity-800.jpg",
+        "thumbnailAlt": "Anmol Mathur y el presentador en el plató de The Next Move Podcast",
+        "playLabel": "Reproducir el episodio",
+        "watchLabel": "Ver en YouTube"
+      }
+    ],
     "items": [
       {
         "title": "Impact of Technologies and Cloud Computing Applications in Higher Education",

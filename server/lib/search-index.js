@@ -60,6 +60,15 @@ export function buildIndex(locale) {
     keywords: copy.industries.items.map((i) => i.title),
   });
 
+  for (const m of copy.publications.media ?? []) {
+    push({
+      id: `media:${m.youtubeId}`, kind: 'video',
+      anchor: 'publications', url: at('publications'), externalUrl: m.url,
+      title: m.title, subtitle: `${m.show} · ${m.date}`, body: join(m.title, m.show, m.summary),
+      keywords: ['video', 'podcast', 'interview', 'youtube', 'talk', 'media', 'conversation', 'digivarsity', m.kind],
+    });
+  }
+
   for (const p of copy.publications.items) {
     push({
       id: `publication:${p.title.toLowerCase().replace(/\W+/g, '-').slice(0, 40)}`, kind: 'publication',

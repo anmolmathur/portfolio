@@ -34,6 +34,16 @@ export function personJsonLd(locale) {
       description: copy.meta.description,
     },
     description: copy.meta.description,
+    subjectOf: (copy.publications.media ?? []).map((m) => ({
+      '@type': 'VideoObject',
+      name: m.title,
+      description: m.summary,
+      thumbnailUrl: `${site.canonicalOrigin}${m.thumbnail}`,
+      uploadDate: m.uploadDate,
+      contentUrl: m.url,
+      embedUrl: `https://www.youtube-nocookie.com/embed/${m.youtubeId}`,
+      publisher: { '@type': 'Organization', name: 'Digivarsity' },
+    })),
     inLanguage: locale,
   });
 }

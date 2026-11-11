@@ -160,6 +160,28 @@
     <h2>{{ copy.publications.heading }}</h2>
     <p>{{ copy.publications.subheading }}</p>
   </div>
+  {% for m in copy.publications.media %}
+  {#
+    The player is a link to YouTube until it is clicked. Nothing is fetched
+    from Google on page load — the thumbnail is self-hosted — so the consent
+    gate is not bypassed; the iframe (youtube-nocookie) loads only on a click.
+  #}
+  <article class="media-card" data-youtube-id="{{ m.youtubeId }}">
+    <a class="media-player" href="{{ m.url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ m.playLabel }}: {{ m.title }}">
+      <img src="{{ m.thumbnail }}" alt="{{ m.thumbnailAlt }}" width="800" height="450" loading="lazy" decoding="async">
+      <span class="media-play" aria-hidden="true"><svg viewBox="0 0 68 48"><path d="M66.5 7.7A8.5 8.5 0 0 0 60.5 1.7C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3Z"/><path class="media-play-arrow" d="M27 34V14l18 10z"/></svg></span>
+    </a>
+    <div class="media-body">
+      <p class="media-kind">{{ m.kind }} · {{ m.date }}</p>
+      <h3>{{ m.title }}</h3>
+      <p class="media-show">{{ m.show }}</p>
+      <p>{{ m.summary }}</p>
+      <a href="{{ m.url }}" target="_blank" rel="noopener noreferrer" class="publication-link">
+        {{ icon("external") }} {{ m.watchLabel }}
+      </a>
+    </div>
+  </article>
+  {% endfor %}
   <div class="section-content publications-grid">
     {% for p in copy.publications.items %}
     <div class="publication-card">

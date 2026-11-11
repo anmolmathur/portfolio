@@ -849,6 +849,90 @@ audio {
     color: var(--heading);
 }
 
+/* Featured episode / talk, above the publications grid */
+.media-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 28px;
+    align-items: center;
+    max-width: 960px;
+    margin: 0 auto 48px;
+    background: var(--surface);
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    text-align: left;
+}
+
+.media-player {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 9;
+    background: #000;
+}
+
+.media-player img,
+.media-player iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    object-fit: cover;
+}
+
+.media-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 68px;
+    height: 48px;
+    transform: translate(-50%, -50%);
+    transition: transform 0.2s;
+}
+
+.media-play svg { width: 100%; height: 100%; display: block; }
+.media-play path { fill: rgba(33, 33, 33, 0.82); transition: fill 0.2s; }
+.media-play .media-play-arrow { fill: #fff; }
+.media-player:hover .media-play path:first-child,
+.media-player:focus-visible .media-play path:first-child { fill: #f00; }
+.media-player:hover .media-play { transform: translate(-50%, -50%) scale(1.06); }
+
+.media-body { padding: 20px 24px 20px 0; }
+
+.media-kind {
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent-text);
+    margin-bottom: 8px;
+}
+
+.media-body h3 {
+    font-size: 20px;
+    line-height: 1.3;
+    color: var(--heading);
+    margin-bottom: 6px;
+}
+
+.media-show {
+    font-size: 14px;
+    font-style: italic;
+    color: var(--text-subtle);
+    margin-bottom: 10px;
+}
+
+.media-body p:not(.media-kind):not(.media-show) {
+    font-size: 15px;
+    color: var(--text);
+    margin-bottom: 14px;
+}
+
+@media (max-width: 760px) {
+    .media-card { grid-template-columns: 1fr; gap: 0; }
+    .media-body { padding: 18px 16px 20px; }
+}
+
 /* Projects Section */ 
 
 #projects {
