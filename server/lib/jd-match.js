@@ -170,6 +170,8 @@ export async function analyseJd({ url, text, locale = 'en' }) {
       body: JSON.stringify({
         model: config.agent.jdModel || config.agent.model,
         stream: false,
+        // gpt-6-luna only accepts a custom temperature with reasoning off, which also keeps replies fast.
+        reasoning_effort: 'none',
         temperature: 0.25,
         messages: [
           { role: 'system', content: systemPrompt(new Date().toISOString().slice(0, 10), locale) },
