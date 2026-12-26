@@ -33,14 +33,14 @@ export const config = {
      * countermanded in the prompt and stripped from the output.
      *
      * Set OPENWEBUI_MODEL to go back to it. */
-    model: env.OPENWEBUI_MODEL ?? 'models/gemini-2.5-flash',
+    model: env.OPENWEBUI_MODEL ?? 'gpt-6-luna',
     /* The fitment analysis reads a whole job description against a whole
        career -- a ~17KB prompt. The pro model handles it but is slow: measured
-       at over 45s, which times out and leaves the visitor with nothing. Flash
+       at over 45s, which times out and leaves the visitor with nothing. The small model
        returns the same structure in a few seconds, and the analysis is bounded
        by the profile it is given rather than by model reasoning depth, so the
        speed is worth more here than the extra capability. */
-    jdModel: env.OPENWEBUI_JD_MODEL ?? 'models/gemini-2.5-flash',
+    jdModel: env.OPENWEBUI_JD_MODEL ?? 'gpt-6-luna',
     apiKey: env.OPENWEBUI_API_KEY ?? '',
     knowledgeId: env.OPENWEBUI_KNOWLEDGE_ID ?? '',
     timeoutMs: Number(env.AGENT_TIMEOUT_MS ?? 12000),

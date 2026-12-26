@@ -192,6 +192,8 @@ export async function ask({ question, locale, history }) {
       body: JSON.stringify({
         model: config.agent.model,
         stream: false,
+        // gpt-6-luna only accepts a custom temperature with reasoning off, which also keeps replies fast.
+        reasoning_effort: 'none',
         temperature: 0.2,
         messages: [
           { role: 'system', content: systemPrompt(site.person.name, locale) },
